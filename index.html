@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Econ Project Coaching, chapter by chapter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F1F4F6; --surface:#FFFFFF; --ink:#12263A; --muted:#5A6B7B;
+  --green:#1B7F4B; --green-d:#136338; --gold:#E3B23C; --line:#D3DBE2;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0E1A26; --surface:#162637; --ink:#EAF0F5; --muted:#9FB0BF; --green:#3DBE7F; --green-d:#2FA06A; --gold:#E3B23C; --line:#2A3E52}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Work Sans",system-ui,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.15;margin:0}
+header.hero{padding:56px 0 32px}
+h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:700;max-width:16ch}
+.sub{color:var(--muted);max-width:52ch;margin:16px 0 0;font-size:1.05rem}
+.note{margin-top:20px;padding:12px 16px;border-left:4px solid var(--gold);background:var(--surface);font-size:.92rem;max-width:60ch}
+h2{font-size:1.5rem;margin:40px 0 4px}
+.hint{color:var(--muted);margin:0 0 16px;font-size:.95rem}
+.chapters{display:grid;gap:10px}
+.ch{display:flex;gap:14px;align-items:flex-start;padding:16px;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;cursor:pointer;transition:border-color .15s, background .15s}
+.ch:hover{border-color:var(--green)}
+.ch:has(input:checked){border-color:var(--green);background:color-mix(in srgb,var(--green) 8%,var(--surface))}
+.ch:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+.ch input{margin-top:5px;width:18px;height:18px;accent-color:var(--green);flex:none}
+.ch .t{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:1.1rem}
+.ch .d{color:var(--muted);font-size:.92rem}
+.ch .p{margin-left:auto;font-weight:600;white-space:nowrap;padding-left:8px}
+form{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:20px;display:grid;gap:14px;margin:0 0 56px}
+label{display:grid;gap:4px;font-weight:500;font-size:.92rem}
+input[type=text],input[type=date],textarea{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+input[type=text]:focus,input[type=date]:focus,textarea:focus{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--green)}
+.row{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media(max-width:560px){.row{grid-template-columns:1fr}.ch{flex-wrap:wrap}.ch .p{margin-left:32px}}
+.total{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-weight:600}
+.total span:last-child{font-family:"Source Serif 4",Georgia,serif;font-size:1.5rem}
+button{font:inherit;font-weight:600;background:var(--green);color:#fff;border:0;border-radius:8px;padding:14px 20px;cursor:pointer}
+button:hover{background:var(--green-d)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.err{color:#B3261E;font-size:.9rem;min-height:1.2em;margin:0}
+@media(prefers-color-scheme:dark){.err{color:#FF8A80}}
+footer{padding:0 0 40px;color:var(--muted);font-size:.85rem}
+.about{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:20px;margin-top:8px}
+.about p{margin:0 0 10px;max-width:62ch}
+.about p:last-child{margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.facts li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.85rem}
+.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:14px 16px}
+.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-weight:600;display:grid;place-items:center;font-size:.9rem}
+#site{visibility:hidden}
+#site.ok{visibility:visible}
+dialog#terms{border:0;border-radius:12px;padding:0;max-width:560px;width:calc(100% - 32px);background:var(--surface);color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.3)}
+dialog#terms::backdrop{background:rgba(10,20,30,.7);backdrop-filter:blur(4px)}
+.tc{padding:22px}
+.tc h2{margin:0 0 4px;font-size:1.4rem}
+.tc .when{color:var(--muted);font-size:.85rem;margin:0 0 12px}
+.tc-body{max-height:46vh;overflow-y:auto;padding-right:8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:14px}
+.tc-body h3{font-size:1rem;margin:14px 0 2px}
+.tc-body p{margin:0 0 6px;font-size:.92rem}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;font-weight:500;margin-bottom:12px}
+.agree input{margin-top:4px;width:18px;height:18px;accent-color:var(--green);flex:none}
+.tc-actions{display:flex;gap:10px;flex-wrap:wrap}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button.ghost:hover{background:var(--bg)}
+.declined{color:#B3261E;font-size:.9rem;margin:10px 0 0}
+@media(prefers-color-scheme:dark){.declined{color:#FF8A80}}
+.linkbtn{background:none;border:0;padding:0;color:var(--green);text-decoration:underline;font:inherit;cursor:pointer}
+.linkbtn:hover{background:none}
+.quotes{display:grid;gap:10px}
+.quote{margin:0;background:var(--surface);border:1.5px solid var(--line);border-left:4px solid var(--green);border-radius:10px;padding:16px 18px}
+.quote p{margin:0 0 8px;font-family:"Source Serif 4",Georgia,serif;font-size:1.05rem}
+.quote cite{font-style:normal;color:var(--muted);font-size:.88rem}
+.steps b{font-family:"Source Serif 4",Georgia,serif;font-size:1.05rem}
+.steps span{display:block;color:var(--muted);font-size:.92rem}
+</style>
+</head>
+<body>
+<dialog id="terms" aria-labelledby="tc-title">
+  <div class="tc">
+    <h2 id="tc-title">Terms and conditions</h2>
+    <p class="when">Please read before using this site. Effective December 2026.</p>
+    <div class="tc-body">
+      <h3>1. What this service is</h3>
+      <p>I offer academic coaching and feedback for economics students: guidance on structure, methods, interpretation and review of your drafts. I do not write your chapters, run your project for you, or produce work for you to submit as your own.</p>
+      <h3>2. Your responsibility</h3>
+      <p>You are responsible for your own work and for following your university's academic integrity rules. Any text, analysis or ideas you submit must be yours.</p>
+      <h3>3. Booking and payment</h3>
+      <p>A booking is confirmed only after I reply on WhatsApp with a time and payment details. Payment is made before the session unless we agree otherwise.</p>
+      <h3>4. Rescheduling and cancellation</h3>
+      <p>Please give at least 24 hours' notice to reschedule. Late cancellations or no-shows will be charged and paid for in full. If I have to cancel, I will reschedule you or refund you in full.</p>
+      <h3>5. Refunds</h3>
+      <p>Once a session has taken place it is not refundable, since the time has been used.</p>
+      <h3>6. No guarantee of grades</h3>
+      <p>I will give you my honest best guidance, but I cannot promise a particular grade or your supervisor's approval.</p>
+      <h3>7. Confidentiality</h3>
+      <p>Your drafts, data and personal details stay private. I will not share them without your permission.</p>
+      <h3>8. Changes</h3>
+      <p>I may update these terms. The version shown when you book applies to that booking.</p>
+    </div>
+    <label class="agree"><input type="checkbox" id="agreeBox"> I have read and agree to the terms and conditions.</label>
+    <div class="tc-actions">
+      <button type="button" id="acceptBtn" disabled>Accept and continue</button>
+      <button type="button" class="ghost" id="declineBtn">Decline</button>
+    </div>
+    <p class="declined" id="declinedMsg" role="alert" hidden>You need to accept the terms to use this site. You can close this tab if you do not agree.</p>
+  </div>
+</dialog>
+
+<div class="wrap" id="site">
+<header class="hero">
+  <h1>Get expert help with your economics project, one chapter at a time</h1>
+  <p class="sub">Pick the chapter you are stuck on, book a session, and get one-on-one coaching and feedback from an economics First Class graduate who has been through the process.</p>
+  <p class="note">This is coaching and review. I guide your thinking, explain methods, and give feedback on your drafts. You write your own chapters.</p>
+</header>
+
+<section>
+  <h2>About your coach</h2>
+  <div class="about">
+    <p>Hi, I'm Elizabeth. I graduated in Economics from Mountain Top University with a First Class, and I wrote my own thesis on monetary policy instruments and inflation in Nigeria. I know how project chapters get marked and where students lose marks.</p>
+    <p>I also serve as president of NESA, the economics students' association, so I spend my time helping economics students succeed.</p>
+    <ul class="facts">
+      <li>First Class, Economics</li>
+      <li>Thesis: monetary policy and inflation in Nigeria</li>
+      <li>Strong in econometrics and Nigerian data</li>
+    </ul>
+  </div>
+
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><div><b>Book</b><span>Choose your chapters below and send the booking on WhatsApp.</span></div></li>
+    <li><div><b>Confirm and pay</b><span>I reply with a time that works and my payment details.</span></div></li>
+    <li><div><b>Your session</b><span>We meet by WhatsApp or video call, about 60 minutes per chapter. Bring your draft, data or questions.</span></div></li>
+    <li><div><b>Written follow-up</b><span>You get a short summary of what to fix and what to do next, so you can keep improving on your own.</span></div></li>
+  </ol>
+</section>
+
+<section id="testimonials" hidden>
+  <h2>What students say</h2>
+  <div class="quotes" id="quotes"></div>
+</section>
+
+<main>
+  <h2>1. Choose your chapter(s)</h2>
+  <p class="hint">Tick one or more. Your total updates as you go.</p>
+  <div class="chapters" id="chapters"></div>
+
+  <h2>2. Your details</h2>
+  <p class="hint">Sending this opens WhatsApp with your request filled in. I will reply to confirm the time and payment.</p>
+  <form id="form" novalidate>
+    <div class="row">
+      <label>Full name <input type="text" id="name" autocomplete="name"></label>
+      <label>University <input type="text" id="uni"></label>
+    </div>
+    <label>Project topic (working title is fine) <input type="text" id="topic"></label>
+    <label>Date you need feedback by <input type="date" id="deadline"></label>
+    <label>Anything else I should know? <textarea id="notes" rows="3" placeholder="e.g. my supervisor wants ARDL, I already have Chapter 1 and 2 drafted"></textarea></label>
+    <div class="total"><span>Total</span><span id="total">₦0</span></div>
+    <p class="err" id="err" role="alert"></p>
+    <button type="submit">Send booking on WhatsApp</button>
+  </form>
+</main>
+<footer>
+  <div>Economics project coaching. <button type="button" class="linkbtn" id="reopenTerms">Terms and conditions</button></div>
+  <div>&copy; <span id="year">2026</span> Economics Made Easy With Elizabeth(EMEWE). All rights reserved.</div>
+</footer>
+</div>
+
+<script>
+/* ===== EDIT THESE ===== */
+const WHATSAPP = "2348112443472"; // your number, country code first, no + or spaces
+const SERVICES = [
+  {id:"proposal", title:"Topic and proposal", desc:"Narrowing a topic, framing the problem, and shaping objectives and hypotheses.", price:10000},
+  {id:"ch1", title:"Chapter 1: Introduction", desc:"Background, problem statement, research questions, scope and significance.", price:15000},
+  {id:"ch2", title:"Chapter 2: Literature review", desc:"Theoretical and empirical review structure, finding gaps, and referencing.", price:20000},
+  {id:"ch3", title:"Chapter 3: Methodology", desc:"Model specification, estimation technique (OLS, ARDL and others), data and variables.", price:25000},
+  {id:"ch4", title:"Chapter 4: Results and discussion", desc:"Running tests, reading the output, and interpreting findings in economic terms.", price:35000},
+  {id:"ch5", title:"Chapter 5: Conclusion and recommendations", desc:"Summary of findings, policy recommendations, limitations and further research.", price:15000},
+  {id:"review", title:"Full project review", desc:"Complete read-through of your draft with written feedback before submission.", price:30000}
+];
+/* Add real testimonials here, with the student's permission. While this list is empty, the section stays hidden.
+   Example entry:
+   {text:"The Chapter 3 session made ARDL finally make sense.", name:"Ada O.", detail:"400 Level Economics, Covenant University"} */
+const TESTIMONIALS = [];
+/* ====================== */
+if (TESTIMONIALS.length) {
+  document.getElementById("quotes").innerHTML = TESTIMONIALS.map(t => `
+    <blockquote class="quote"><p>“${t.text}”</p><cite>${t.name}${t.detail ? ", " + t.detail : ""}</cite></blockquote>`).join("");
+  document.getElementById("testimonials").hidden = false;
+}
+const fmt = n => "₦" + n.toLocaleString("en-NG");
+const box = document.getElementById("chapters");
+box.innerHTML = SERVICES.map(s => `
+  <label class="ch">
+    <input type="checkbox" value="${s.id}">
+    <span><span class="t">${s.title}</span><br><span class="d">${s.desc}</span></span>
+    <span class="p">${fmt(s.price)}</span>
+  </label>`).join("");
+
+const picked = () => SERVICES.filter(s => box.querySelector(`input[value="${s.id}"]`).checked);
+const totalEl = document.getElementById("total");
+const update = () => totalEl.textContent = fmt(picked().reduce((a,s) => a + s.price, 0));
+box.addEventListener("change", update);
+
+const d = document.getElementById("deadline");
+d.min = new Date().toISOString().split("T")[0];
+
+/* Terms pop-up. It shows first, every time the page opens, and the site stays hidden until the visitor accepts. */
+const dlg = document.getElementById("terms");
+const site = document.getElementById("site");
+const agreeBox = document.getElementById("agreeBox");
+const acceptBtn = document.getElementById("acceptBtn");
+const declinedMsg = document.getElementById("declinedMsg");
+function openTerms() {
+  agreeBox.checked = false; acceptBtn.disabled = true; declinedMsg.hidden = true;
+  site.inert = true;
+  dlg.showModal();
+}
+agreeBox.addEventListener("change", () => acceptBtn.disabled = !agreeBox.checked);
+acceptBtn.addEventListener("click", () => {
+  site.classList.add("ok");
+  site.inert = false;
+  dlg.close();
+});
+document.getElementById("declineBtn").addEventListener("click", () => declinedMsg.hidden = false);
+dlg.addEventListener("cancel", e => e.preventDefault()); /* Escape cannot skip the terms */
+document.getElementById("reopenTerms").addEventListener("click", openTerms);
+openTerms();
+
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const err = document.getElementById("err");
+  const val = id => document.getElementById(id).value.trim();
+  const sel = picked();
+  if (!sel.length) { err.textContent = "Choose at least one chapter above."; return; }
+  if (!val("name") || !val("topic")) { err.textContent = "Add your name and project topic."; return; }
+  err.textContent = "";
+  const total = sel.reduce((a,s) => a + s.price, 0);
+  const lines = [
+    "Hello, I would like to book a coaching session.",
+    "",
+    "Name: " + val("name"),
+    "University: " + (val("uni") || "-"),
+    "Topic: " + val("topic"),
+    "Chapters: " + sel.map(s => s.title).join("; "),
+    "Feedback needed by: " + (d.value || "-"),
+    "Notes: " + (val("notes") || "-"),
+    "Total: " + fmt(total)
+  ];
+  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+});
+</script>
+</body>
+</html>
